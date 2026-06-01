@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotina — R$ 4.000</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a08;
+  --surface: #111110;
+  --surface2: #1a1a17;
+  --border: #2a2a25;
+  --accent: #c8f060;
+  --accent2: #60f0b8;
+  --accent3: #f0a060;
+  --text: #e8e8d8;
+  --muted: #666655;
+  --danger: #f06060;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Mono', monospace;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 13px;
+}
+/* HEADER */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,10,8,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 52px;
+}
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -.02em;
+  color: var(--accent);
+}
+.logo span { color: var(--text); }
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.nav-link {
+  font-size: 11px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .2s;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  text-decoration: none;
+}
+.nav-link:hover { color: var(--text); }
+.meta-pill {
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+}
+/* HERO */
+.hero {
+  padding: 4rem 2rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 2rem;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.hero-left {}
+.hero-eyebrow {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: -.03em;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+.hero-title .hl { color: var(--accent); }
+.hero-desc {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 480px;
+  margin-bottom: 2rem;
+}
+.hero-right {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+.hero-right-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.weekly-goal {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: .25rem;
+}
+.weekly-goal-sub { color: var(--muted); font-size: 11px; margin-bottom: 1.5rem; }
+.week-bar-wrap { margin-bottom: 1.5rem; }
+.week-bar-label { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 11px; color: var(--muted); }
+.week-bar-track { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.week-bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .5s cubic-bezier(.4,0,.2,1); }
+.mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mini-stat { background: var(--surface2); border-radius: 10px; padding: 10px 12px; }
+.mini-stat-label { font-size: 10px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .06em; }
+.mini-stat-value { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: var(--text); }
+/* DATE NAV */
+.date-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem 2rem;
+}
+.date-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+.date-arrow {
+  width: 36px;
+  height: 36px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 16px;
+  transition: all .15s;
+  user-select: none;
+}
+.date-arrow:hover { border-color: var(--accent); color: var(--accent); }
+.date-display {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+.date-type {
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.week-dots-row { display: flex; gap: 4px; align-items: center; margin-left: auto; }
+.w-dot {
+  width: 8px; height: 8px; border-radius: 999px;
+  background: var(--border); cursor: pointer; transition: all .2s;
+}
+.w-dot.active { background: var(--accent); transform: scale(1.3); }
+.w-dot.has { background: var(--surface2); border: 1px solid var(--accent2); }
+/* MAIN GRID */
+.main-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+  align-items: start;
+}
+/* SCHEDULE */
+.schedule-col {}
+.col-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.block-list { display: flex; flex-direction: column; gap: 4px; }
+.block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all .15s;
+  position: relative;
+  overflow: hidden;
+}
+.block::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: transparent;
+  transition: background .15s;
+}
+.block:hover { border-color: #333330; background: var(--surface2); }
+.block.done { opacity: .6; }
+.block.done::before { background: var(--accent); }
+.block.done .block-name { text-decoration: line-through; color: var(--muted); }
+.check-box {
+  width: 20px; height: 20px; border-radius: 6px;
+  border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all .15s; font-size: 11px;
+}
+.block.done .check-box { background: var(--accent); border-color: var(--accent); color: #000; }
+.block-time { font-size: 10px; color: var(--muted); min-width: 90px; flex-shrink: 0; letter-spacing: .03em; }
+.block-info { flex: 1; min-width: 0; }
+.block-name { font-size: 13px; color: var(--text); font-weight: 500; }
+.block-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.tag {
+  font-size: 9px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  flex-shrink: 0;
+  font-weight: 500;
+}
+.tag-prospect { background: rgba(96,240,184,.08); color: var(--accent2); border: 1px solid rgba(96,240,184,.2); }
+.tag-content { background: rgba(200,240,96,.08); color: var(--accent); border: 1px solid rgba(200,240,96,.2); }
+.tag-follow { background: rgba(240,160,96,.08); color: var(--accent3); border: 1px solid rgba(240,160,96,.2); }
+.tag-rest { background: rgba(255,255,255,.04); color: var(--muted); border: 1px solid var(--border); }
+.tag-publish { background: rgba(240,96,96,.08); color: var(--danger); border: 1px solid rgba(240,96,96,.2); }
+/* RIGHT PANEL */
+.right-col { display: flex; flex-direction: column; gap: 1rem; }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+.panel-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.panel-icon { font-size: 14px; }
+/* METRICS */
+.metric-rows { display: flex; flex-direction: column; gap: 8px; }
+.metric-row { display: flex; align-items: center; gap: 10px; }
+.metric-label { font-size: 11px; color: var(--muted); flex: 1; }
+.metric-input {
+  width: 64px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  padding: 6px 10px;
+  text-align: right;
+  transition: border-color .15s;
+}
+.metric-input:focus { outline: none; border-color: var(--accent); }
+.metric-input::placeholder { color: var(--border); }
+/* NOTES */
+.notes-textarea {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  padding: 10px 12px;
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.7;
+  transition: border-color .15s;
+}
+.notes-textarea:focus { outline: none; border-color: var(--accent2); }
+.notes-textarea::placeholder { color: var(--border); }
+/* PROGRESS */
+.progress-rows { display: flex; flex-direction: column; gap: 10px; }
+.prog-row { }
+.prog-row-top { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 11px; }
+.prog-row-label { color: var(--muted); }
+.prog-row-val { color: var(--text); }
+.prog-track { height: 4px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 999px; transition: width .4s; }
+.prog-fill.green { background: var(--accent2); }
+.prog-fill.yellow { background: var(--accent); }
+.prog-fill.orange { background: var(--accent3); }
+/* SAVE */
+.save-btn {
+  width: 100%;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  letter-spacing: .03em;
+  transition: all .15s;
+}
+.save-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.save-btn:active { transform: scale(.98); }
+.saved-toast {
+  text-align: center;
+  font-size: 11px;
+  color: var(--accent2);
+  margin-top: 8px;
+  opacity: 0;
+  transition: opacity .3s;
+}
+/* WEEKLY SUMMARY */
+.week-sum {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 2rem 4rem;
+}
+.sum-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 1rem; }
+.sum-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+.sum-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+}
+.sum-card.c1::after { background: var(--accent2); }
+.sum-card.c2::after { background: var(--accent); }
+.sum-card.c3::after { background: var(--accent3); }
+.sum-card.c4::after { background: var(--danger); }
+.sum-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+.sum-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--text); }
+.sum-target { font-size: 10px; color: var(--muted); margin-top: 2px; }
+/* RESPONSIVE */
+@media(max-width: 800px) {
+  .hero { grid-template-columns: 1fr; }
+  .main-grid { grid-template-columns: 1fr; }
+  .sum-grid { grid-template-columns: 1fr 1fr; }
+  .hero-right { display: none; }
+}
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.block { animation: fadeUp .25s ease both; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="logo">ROTINA<span>.diária</span></div>
+  <div class="nav-right">
+    <a class="nav-link" href="#semana">Semana</a>
+    <a class="nav-link" href="#resumo">Resumo</a>
+    <div class="meta-pill" id="top-progress">0% hoje</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">// sistema de acompanhamento de rotina</div>
+    <h1 class="hero-title">
+      Meta de<br>
+      <span class="hl">R$ 4.000</span><br>
+      este mês.
+    </h1>
+    <p class="hero-desc">
+      Acompanhe sua rotina diária de prospecção e produção de conteúdo. Marque cada bloco concluído, registre suas métricas e monitore o progresso semanal.
+    </p>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-title">// progresso da semana</div>
+    <div class="weekly-goal" id="hero-closes">0</div>
+    <div class="weekly-goal-sub">fechamentos esta semana</div>
+    <div class="week-bar-wrap">
+      <div class="week-bar-label">
+        <span>blocos concluídos</span>
+        <span id="hero-pct">0%</span>
+      </div>
+      <div class="week-bar-track"><div class="week-bar-fill" id="hero-bar" style="width:0%"></div></div>
+    </div>
+    <div class="mini-stats">
+      <div class="mini-stat">
+        <div class="mini-stat-label">Contatos / semana</div>
+        <div class="mini-stat-value" id="hero-contacts">0</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-label">Respostas / semana</div>
+        <div class="mini-stat-value" id="hero-replies">0</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-label">Reuniões / semana</div>
+        <div class="mini-stat-value" id="hero-meetings">0</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-label">Vídeos longos / sem</div>
+        <div class="mini-stat-value" id="hero-longs">0</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="date-section" id="semana">
+  <div class="date-row">
+    <div class="date-arrow" onclick="changeDay(-1)">&#8592;</div>
+    <div class="date-arrow" onclick="changeDay(1)">&#8594;</div>
+    <div class="date-display" id="date-label">—</div>
+    <div class="date-type" id="date-type">—</div>
+    <div class="week-dots-row" id="week-dots"></div>
+  </div>
+</div>
+
+<div class="main-grid">
+  <div class="schedule-col">
+    <div class="col-title">// blocos do dia</div>
+    <div class="block-list" id="blocks"></div>
+  </div>
+
+  <div class="right-col">
+    <div class="panel">
+      <div class="panel-title"><span class="panel-icon">&#9650;</span> métricas de hoje</div>
+      <div class="metric-rows">
+        <div class="metric-row"><span class="metric-label">Contatos enviados</span><input class="metric-input" type="number" id="m-contacts" placeholder="0" min="0"></div>
+        <div class="metric-row"><span class="metric-label">Respostas recebidas</span><input class="metric-input" type="number" id="m-replies" placeholder="0" min="0"></div>
+        <div class="metric-row"><span class="metric-label">Reuniões marcadas</span><input class="metric-input" type="number" id="m-meetings" placeholder="0" min="0"></div>
+        <div class="metric-row"><span class="metric-label">Fechamentos</span><input class="metric-input" type="number" id="m-closes" placeholder="0" min="0"></div>
+        <div class="metric-row" style="border-top:1px solid var(--border);padding-top:8px;margin-top:4px"></div>
+        <div class="metric-row"><span class="metric-label">Shorts canal principal</span><input class="metric-input" type="number" id="m-shorts1" placeholder="0" min="0"></div>
+        <div class="metric-row"><span class="metric-label">Shorts canal música</span><input class="metric-input" type="number" id="m-shorts2" placeholder="0" min="0"></div>
+        <div class="metric-row"><span class="metric-label">Vídeos longos</span><input class="metric-input" type="number" id="m-longs" placeholder="0" min="0"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span class="panel-icon">&#9632;</span> progresso semanal</div>
+      <div class="progress-rows">
+        <div class="prog-row">
+          <div class="prog-row-top">
+            <span class="prog-row-label">Contatos (meta: 200)</span>
+            <span class="prog-row-val" id="pr-contacts">0 / 200</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill green" id="pb-contacts" style="width:0%"></div></div>
+        </div>
+        <div class="prog-row">
+          <div class="prog-row-top">
+            <span class="prog-row-label">Shorts totais (meta: 21)</span>
+            <span class="prog-row-val" id="pr-shorts">0 / 21</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill yellow" id="pb-shorts" style="width:0%"></div></div>
+        </div>
+        <div class="prog-row">
+          <div class="prog-row-top">
+            <span class="prog-row-label">Vídeos longos (meta: 7)</span>
+            <span class="prog-row-val" id="pr-longs">0 / 7</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill orange" id="pb-longs" style="width:0%"></div></div>
+        </div>
+        <div class="prog-row">
+          <div class="prog-row-top">
+            <span class="prog-row-label">Reuniões (meta: 7)</span>
+            <span class="prog-row-val" id="pr-meetings">0 / 7</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill green" id="pb-meetings" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span class="panel-icon">&#9670;</span> notas do dia</div>
+      <textarea class="notes-textarea" id="day-notes" placeholder="Observações, bloqueios, aprendizados do dia..."></textarea>
+    </div>
+
+    <button class="save-btn" onclick="saveDay()">&#10003; Salvar progresso</button>
+    <div class="saved-toast" id="saved-toast">Salvo com sucesso!</div>
+  </div>
+</div>
+
+<div class="week-sum" id="resumo">
+  <div class="col-title">// resumo semanal acumulado</div>
+  <div class="sum-grid">
+    <div class="sum-card c1">
+      <div class="sum-label">Contatos enviados</div>
+      <div class="sum-num" id="s-contacts">0</div>
+      <div class="sum-target">meta: 180–220</div>
+    </div>
+    <div class="sum-card c2">
+      <div class="sum-label">Shorts publicados</div>
+      <div class="sum-num" id="s-shorts">0</div>
+      <div class="sum-target">meta: 21 (7+14)</div>
+    </div>
+    <div class="sum-card c3">
+      <div class="sum-label">Vídeos longos</div>
+      <div class="sum-num" id="s-longs">0</div>
+      <div class="sum-target">meta: 7</div>
+    </div>
+    <div class="sum-card c4">
+      <div class="sum-label">Fechamentos</div>
+      <div class="sum-num" id="s-closes">0</div>
+      <div class="sum-target">meta: 1+</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SCHEDULE = {
+  weekday: [
+    {time:"08:00 – 08:30", name:"Café + planejamento", desc:"Responder mensagens pendentes", tag:"rest"},
+    {time:"08:30 – 11:30", name:"Prospecção de sites", desc:"30–40 contatos novos · atualizar planilha", tag:"prospect"},
+    {time:"11:30 – 12:00", name:"Short das 12h", desc:"Produzir e agendar", tag:"content"},
+    {time:"12:00 – 13:00", name:"Almoço", desc:"", tag:"rest"},
+    {time:"13:00 – 15:30", name:"Canal de música IA", desc:"Criar músicas · gerar e editar vídeos · agendar 20h", tag:"content"},
+    {time:"15:30 – 16:30", name:"Follow-up", desc:"Recontatar leads · conversar com interessados", tag:"follow"},
+    {time:"16:30 – 18:00", name:"Canal de Shorts", desc:"Produzir e agendar vídeo das 21:09", tag:"content"},
+    {time:"18:00 – 19:00", name:"Publicar Short + comentários", desc:"", tag:"publish"},
+    {time:"19:00 – 20:00", name:"Jantar", desc:"", tag:"rest"},
+    {time:"20:00 – 21:00", name:"Responder leads", desc:"Vídeo longo publicado às 20h", tag:"follow"},
+    {time:"21:15 – 22:00", name:"Relaxar", desc:"Conteúdo sobre vendas ou YouTube", tag:"rest"},
+  ],
+  saturday: [
+    {time:"09:00 – 11:00", name:"Prospecção leve", desc:"15–20 contatos", tag:"prospect"},
+    {time:"11:00 – 13:00", name:"Produção de conteúdo", desc:"", tag:"content"},
+    {time:"13:00 – 15:00", name:"Descanso", desc:"", tag:"rest"},
+    {time:"15:00 – 17:00", name:"Follow-up da semana", desc:"Recontatar quem não respondeu", tag:"follow"},
+    {time:"17:00+", name:"Livre", desc:"", tag:"rest"},
+  ],
+  sunday: [
+    {time:"09:00 – 10:00", name:"Revisar resultados da semana", desc:"Contatos · respostas · reuniões · fechamentos", tag:"rest"},
+    {time:"10:00 – 12:00", name:"Produção antecipada", desc:"Adiantar conteúdo para a semana", tag:"content"},
+    {time:"12:00+", name:"Descanso", desc:"", tag:"rest"},
+  ]
+};
+
+const TAGS = {prospect:'prospecção', content:'conteúdo', follow:'follow-up', rest:'descanso', publish:'publicar'};
+const DAYS = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const MONTHS = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+
+let currentDate = new Date(); currentDate.setHours(0,0,0,0);
+let data = JSON.parse(localStorage.getItem('rotina-v1') || '{}');
+
+function save() { localStorage.setItem('rotina-v1', JSON.stringify(data)); }
+function dateKey(d) { return d.toISOString().slice(0,10); }
+function getSchedule(d) {
+  const dow = d.getDay();
+  if(dow===6) return SCHEDULE.saturday;
+  if(dow===0) return SCHEDULE.sunday;
+  return SCHEDULE.weekday;
+}
+
+function render() {
+  const key = dateKey(currentDate);
+  const dow = currentDate.getDay();
+  const sched = getSchedule(currentDate);
+  const dayData = data[key] || {done:[], metrics:{}, notes:''};
+
+  // date label
+  document.getElementById('date-label').textContent =
+    DAYS[dow].charAt(0).toUpperCase() + DAYS[dow].slice(1) + ', ' +
+    currentDate.getDate() + ' ' + MONTHS[currentDate.getMonth()];
+  const types = {0:'domingo',6:'sábado'};
+  document.getElementById('date-type').textContent = types[dow] || 'dia útil';
+
+  // blocks
+  const list = document.getElementById('blocks');
+  list.innerHTML = '';
+  sched.forEach((b, i) => {
+    const done = (dayData.done||[]).includes(i);
+    const el = document.createElement('div');
+    el.className = 'block' + (done ? ' done' : '');
+    el.style.animationDelay = (i * 0.03) + 's';
+    el.innerHTML = `
+      <div class="check-box">${done ? '&#10003;' : ''}</div>
+      <div class="block-time">${b.time}</div>
+      <div class="block-info">
+        <div class="block-name">${b.name}</div>
+        ${b.desc ? `<div class="block-desc">${b.desc}</div>` : ''}
+      </div>
+      <div class="tag tag-${b.tag}">${TAGS[b.tag]}</div>
+    `;
+    el.onclick = () => {
+      if(!data[key]) data[key]={done:[],metrics:{},notes:''};
+      const idx = (data[key].done||[]).indexOf(i);
+      if(idx>=0) data[key].done.splice(idx,1); else { data[key].done = data[key].done||[]; data[key].done.push(i); }
+      save(); render();
+    };
+    list.appendChild(el);
+  });
+
+  // metrics inputs
+  const m = dayData.metrics || {};
+  ['contacts','replies','meetings','closes','shorts1','shorts2','longs'].forEach(k => {
+    const el = document.getElementById('m-'+k);
+    if(el) el.value = m[k] || '';
+  });
+  const notesEl = document.getElementById('day-notes');
+  if(notesEl) notesEl.value = dayData.notes || '';
+
+  // top progress
+  const doneCount = (dayData.done||[]).length;
+  const pct = Math.round(doneCount / sched.length * 100);
+  document.getElementById('top-progress').textContent = pct + '% hoje';
+
+  renderWeekData();
+  renderWeekDots();
+}
+
+function renderWeekData() {
+  const start = new Date(currentDate);
+  start.setDate(currentDate.getDate() - currentDate.getDay());
+  
+  let totContacts=0, totReplies=0, totMeetings=0, totCloses=0;
+  let totShorts=0, totLongs=0, totalDone=0, totalBlocks=0;
+
+  for(let i=0;i<7;i++) {
+    const d = new Date(start); d.setDate(d.getDate()+i);
+    const k = dateKey(d);
+    const dd = data[k] || {};
+    const m = dd.metrics || {};
+    totContacts += Number(m.contacts||0);
+    totReplies += Number(m.replies||0);
+    totMeetings += Number(m.meetings||0);
+    totCloses += Number(m.closes||0);
+    totShorts += Number(m.shorts1||0) + Number(m.shorts2||0);
+    totLongs += Number(m.longs||0);
+    totalDone += (dd.done||[]).length;
+    totalBlocks += getSchedule(d).length;
+  }
+
+  const wPct = totalBlocks > 0 ? Math.round(totalDone/totalBlocks*100) : 0;
+  document.getElementById('hero-bar').style.width = wPct + '%';
+  document.getElementById('hero-pct').textContent = wPct + '%';
+  document.getElementById('hero-contacts').textContent = totContacts;
+  document.getElementById('hero-replies').textContent = totReplies;
+  document.getElementById('hero-meetings').textContent = totMeetings;
+  document.getElementById('hero-longs').textContent = totLongs;
+  document.getElementById('hero-closes').textContent = totCloses;
+
+  // progress bars
+  const pb = (id, val, max) => {
+    document.getElementById('pr-'+id).textContent = val + ' / ' + max;
+    document.getElementById('pb-'+id).style.width = Math.min(100, Math.round(val/max*100)) + '%';
+  };
+  pb('contacts', totContacts, 200);
+  pb('shorts', totShorts, 21);
+  pb('longs', totLongs, 7);
+  pb('meetings', totMeetings, 7);
+
+  // summary
+  document.getElementById('s-contacts').textContent = totContacts;
+  document.getElementById('s-shorts').textContent = totShorts;
+  document.getElementById('s-longs').textContent = totLongs;
+  document.getElementById('s-closes').textContent = totCloses;
+}
+
+function renderWeekDots() {
+  const container = document.getElementById('week-dots');
+  container.innerHTML = '';
+  const start = new Date(currentDate);
+  start.setDate(currentDate.getDate() - currentDate.getDay());
+  const today = new Date(); today.setHours(0,0,0,0);
+
+  for(let i=0;i<7;i++) {
+    const d = new Date(start); d.setDate(d.getDate()+i);
+    const k = dateKey(d);
+    const isToday = d.getTime() === today.getTime();
+    const isCurrent = d.getTime() === currentDate.getTime();
+    const hasData = data[k] && ((data[k].done||[]).length > 0 || data[k].notes);
+    const dot = document.createElement('div');
+    dot.className = 'w-dot' + (isCurrent ? ' active' : hasData ? ' has' : '');
+    dot.title = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][d.getDay()];
+    dot.onclick = () => { currentDate = new Date(d); render(); };
+    container.appendChild(dot);
+  }
+}
+
+function saveDay() {
+  const key = dateKey(currentDate);
+  if(!data[key]) data[key] = {done:[], metrics:{}, notes:''};
+  ['contacts','replies','meetings','closes','shorts1','shorts2','longs'].forEach(k => {
+    const el = document.getElementById('m-'+k);
+    if(el) data[key].metrics[k] = el.value;
+  });
+  const notesEl = document.getElementById('day-notes');
+  if(notesEl) data[key].notes = notesEl.value;
+  save();
+  const toast = document.getElementById('saved-toast');
+  toast.style.opacity = '1';
+  setTimeout(() => toast.style.opacity = '0', 2500);
+  renderWeekData();
+}
+
+function changeDay(delta) {
+  currentDate.setDate(currentDate.getDate() + delta);
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
